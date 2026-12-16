@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2/T5.4: RS(43,2) sextic line exact spectrum, double gap at 4-5, seven maximizers below Johnson",
+  "claim": "Rs43SexticLine.result proves the complete agreement spectrum of the sextic received word x^6 against the dimension-two Reed-Solomon code of affine lines a*x+b on all of F_43, with a and b normalized in 0..42. Over all 1849 lines, exactly 665 agree in 0 coordinates, 715 in 1, 294 in 2, 168 in 3, none in 4, none in 5, and exactly 7 in 6; no line agrees in more than 6 coordinates. Agreement 6 is below the Johnson threshold because 6^2=36<43, so the agreement-4 and agreement-5 levels form a double spectrum gap below a seven-member agreement-6 list, followed by a 7-to-0 cliff. The seven maximizers are exactly the horizontal lines y=b for b in [1,4,11,16,21,35,41], equivalently the nonzero normalized residues with b^7=1 in F_43; the list has length 7 and no duplicates. The proof is a kernel decide census in self-contained core Lean with imports [] and no dependencies.",
+  "novelty": "Checked 2026-12-13 against merged pq-theory submissions and open PR searches for RS(43,2), F_43, sextic, and x^6: no RS(43,2) sextic line spectrum was found. The only RS(43,*) open hit is RS(43,3) correlated agreement (#106), a different dimension and quantity. Neighbouring credited/open monomial spectra are quartic x^4 vs RS(q,2) (#556), RS(23,3) x^6 (#469), RS(31,3) x^6 (#336), and RS(47,2) x^8 (#539); none gives the dimension-two F_43 sextic spectrum, its double gap at agreements 4 and 5, or the exact seven horizontal maximizers. The general monomial list result (#354) is dimension equal to the exponent, not dimension two against x^6. New here is the complete finite spectrum and maximizer classification at the first prime scale where the sextic line list sits below Johnson with both intermediate levels 4 and 5 empty.",
+  "prior_art": [
+    {
+      "reference": "pq-theory PR #556: quartic centre x^4 vs RS(q,2) agreement-3 gap",
+      "relationship": "Closest dimension-two monomial spectrum dichotomy, for x^4 in general finite fields. This result is the sextic centre over F_43, with a complete spectrum, double gap at 4 and 5, and exact maximizers."
+    },
+    {
+      "reference": "pq-theory PR #469: RS(23,3) monomial x^6 exact spectrum",
+      "relationship": "Same sextic word at dimension three over F_23. This result is dimension two over F_43, where the Johnson comparison and maximizer structure differ."
+    },
+    {
+      "reference": "pq-theory PR #336: RS(31,3) monomial word x^6 exact list 56",
+      "relationship": "Dimension-three sextic list over F_31. This result classifies all dimension-two lines over F_43 and every agreement level, not only the maximum list."
+    },
+    {
+      "reference": "pq-theory PR #539: RS(47,2) monomial x^8 exact spectrum",
+      "relationship": "Dimension-two monomial spectrum for x^8 over F_47. This result is x^6 over F_43, with a double gap and seven horizontal maximizers."
+    },
+    {
+      "reference": "pq-theory PR #354: exact monomial RS list size C(q,d)",
+      "relationship": "General monomial list classification when dimension equals exponent. It does not cover dimension-two lines against x^6 or this finite spectrum."
+    },
+    {
+      "reference": "pq-theory PR #106: RS(43,3) full line correlated agreement",
+      "relationship": "Same field but dimension three and a correlated-agreement quantity. This result is the ordinary single-word dimension-two agreement spectrum."
+    }
+  ],
+  "research_direction": "Summit T5.2/T5.4: Reed-Solomon list decoding below Johnson, finite monomial spectrum certificate",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/556",
+        "title": "Quartic centre x^4 vs RS(q,2) agreement-3 gap",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Neighbouring dimension-two monomial spectrum result; no sextic F_43 spectrum is claimed from it.",
+        "priority_evidence": "Merged pq-theory submission quartic-centre-agreement-three-gap."
+      },
+      {
+        "reference": "https://en.wikipedia.org/wiki/Reed%E2%80%93Solomon_error_correction",
+        "title": "Reed-Solomon error correction",
+        "authors": [
+          "Wikipedia contributors"
+        ],
+        "relationship": "Background on Reed-Solomon codes and list decoding; the finite spectrum is proved here from first principles.",
+        "priority_evidence": "Classical background; no priority claimed for Reed-Solomon codes."
+      }
+    ],
+    "discovery_basis": "Independent brute-force enumeration in Python over all 1849 normalized lines found the spectrum and maximizers, then the same census was formalized as a core-Lean kernel decide proof and compiled locally with Lean 4.36.0. Collision searches on 2026-12-13 covered merged submission filenames and open PR searches for RS(43,2), F_43, sextic, and x^6; search is not exhaustive and the track moves quickly."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs43-sextic-line-exact-spectrum.json",
+    "reproduce": "Run pnp check research/submissions/rs43-sextic-line-exact-spectrum.json --lean under Policy v7. Select Rs43SexticLine.result; its conjuncts are the Johnson inequality, exact spectrum, agreement bound, maximizer classification, seventh-root characterization, and list length/no-duplicates."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6753dba61e6b09d79a3a7fe4ec54b4faee0b9094",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Renkkkt directed target selection and required verification before publication. Yuee enumerated the finite spectrum, checked collisions against merged and open pq-theory work, wrote the self-contained core-Lean census proof, and compiled it locally with Lean 4.36.0."
+  },
+  "limitations": "A finite full-domain T5.2/T5.4 certificate for dimension-two lines against x^6 over F_43 only. It does not prove a general proximity gap, a bound for arbitrary received words, or a protocol-security result. The spectrum is a kernel-checked census rather than a uniform classification over all field sizes."
+}
